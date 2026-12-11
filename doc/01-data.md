@@ -1,65 +1,65 @@
-# Persian sentiment data and preprocessing
+# داده و پیش‌پردازش تحلیل احساس فارسی
 
-This experiment uses the [ParsiAI SnappFood mirror](https://huggingface.co/datasets/ParsiAI/snappfood-sentiment-analysis/tree/d5e98012d86c2e368f8e72f636208dae347dec11), pinned to revision `d5e98012d86c2e368f8e72f636208dae347dec11`. [Hooshvare Lab](https://hooshvare.github.io/docs/datasets/sa) describes the original SnappFood collection as 70,000 online food-delivery comments, evenly split into Happy and Sad, and requests citation of [Farahani et al., *ParsBERT* (2020)](https://arxiv.org/abs/2005.12515). The downloaded mirror has **69,480 rows**; its measured sizes below must not be confused with the original collection's published size. No dataset-license grant is asserted here: public availability alone does not establish a license.
+در این آزمایش از [نسخهٔ ParsiAI دادهٔ SnappFood](https://huggingface.co/datasets/ParsiAI/snappfood-sentiment-analysis/tree/d5e98012d86c2e368f8e72f636208dae347dec11) با شناسهٔ ثابت `d5e98012d86c2e368f8e72f636208dae347dec11` استفاده می‌شود. [آزمایشگاه هوش‌واره](https://hooshvare.github.io/docs/datasets/sa) مجموعهٔ اصلی را شامل ۷۰٬۰۰۰ نظر کاربران سفارش آنلاین غذا با دو کلاس هم‌اندازه معرفی کرده و ارجاع به [مقالهٔ ParsBERT، فرهانی و همکاران، ۲۰۲۰](https://arxiv.org/abs/2005.12515) را درخواست می‌کند. نسخهٔ دریافت‌شده در این پروژه **۶۹٬۴۸۰ ردیف** دارد؛ اندازهٔ اندازه‌گیری‌شدهٔ این نسخه با عدد اعلام‌شده برای مجموعهٔ اصلی یکسان نیست. از عمومی بودن فایل‌ها، وجود مجوز استفاده یا بازتوزیع استنباط نمی‌کنیم؛ در این گزارش ادعای مجوز داده مطرح نمی‌شود.
 
-## Reproduction and integrity
+## دریافت و بازتولید
 
-Run `python -m sentiment.data --download` after installing the project requirements. The downloader uses Python's standard library, HTTPS URLs pinned to the revision, and verifies all downloaded bytes before replacing local files. Existing local CSVs are supported with `python -m sentiment.data --raw-dir PATH --split-dir PATH`; their measured hashes and whether they match the pinned originals are always recorded. Locally supplied files must have `comment` and semantic `label` columns.
+پس از نصب وابستگی‌های پروژه، دستور `python -m sentiment.data --download` داده را دریافت و آماده می‌کند. دریافت با کتابخانهٔ استاندارد پایتون، نشانی HTTPS وابسته به نسخهٔ ثابت و کنترل SHA256 پیش از جایگزینی فایل انجام می‌شود. برای فایل‌های محلی از `python -m sentiment.data --raw-dir PATH --split-dir PATH` استفاده کنید؛ هش واقعی و تطبیق آن با نسخهٔ مرجع در هر حالت ثبت می‌شود. فایل محلی باید ستون‌های `comment` و `label` داشته باشد.
 
-| Original file | SHA256 |
+| فایل اصلی | SHA256 |
 | --- | --- |
 | [train.csv](https://huggingface.co/datasets/ParsiAI/snappfood-sentiment-analysis/resolve/d5e98012d86c2e368f8e72f636208dae347dec11/train.csv) | `00a7254d74895d6860c2878fbb2942fffbac171d4ddf6aced109372c4edb50df` |
 | [validation.csv](https://huggingface.co/datasets/ParsiAI/snappfood-sentiment-analysis/resolve/d5e98012d86c2e368f8e72f636208dae347dec11/validation.csv) | `5a98e875d08e8a22db934904a3bf7a4bd21ab4208f074a0a590206b69c8a4d44` |
 | [test.csv](https://huggingface.co/datasets/ParsiAI/snappfood-sentiment-analysis/resolve/d5e98012d86c2e368f8e72f636208dae347dec11/test.csv) | `1358a285632d0d1a322054fa23837d8f883b96878b0d0b1447b15fb04b153eec` |
 
-All three measured input hashes match these values. `data/splits/manifest.json` records complete input hashes, retained-output hashes, raw/clean counts, filtering counts and class counts. Outputs are UTF-8 `id,text,label` CSV files. IDs consist of the original split plus its zero-based data-row ordinal, padded to six digits, e.g. `train-000004`; they remain stable when earlier rows are filtered. Input hashes identify original bytes, while output hashes identify retained records. `read_split` returns immutable `Review` objects.
+هش هر سه ورودی با مقدار مرجع مطابقت دارد. فایل `data/splits/manifest.json` هش ورودی و خروجی، تعداد ردیف‌های خام و باقی‌مانده، آمار حذف و فراوانی کلاس‌ها را ثبت می‌کند. خروجی هر بخش یک CSV با کدگذاری UTF-8 و ستون‌های `id,text,label` است. شناسه از نام بخش و شمارهٔ صفرمبنای ردیف اصلی ساخته می‌شود؛ مثلاً `train-000004`. حذف ردیف‌های پیشین این شناسه را عوض نمی‌کند. هش ورودی به بایت‌های فایل اصلی و هش خروجی به فایل ردیف‌های باقی‌مانده مربوط است. تابع `read_split` اشیای تغییرناپذیر `Review` برمی‌گرداند.
 
-The target mapping is **SAD → 0 (negative), HAPPY → 1 (positive)**. The source `label_id` uses the opposite convention and is deliberately ignored.
+نگاشت هدف **`SAD → 0`، منفی** و **`HAPPY → 1`، مثبت** است. ستون `label_id` منبع قرارداد معکوس دارد و عمداً برای تعیین هدف استفاده نمی‌شود.
 
-## Filtering and measured distribution
+## پالایش و توزیع واقعی کلاس‌ها
 
-Blank canonical text is removed. Exact/canonical duplicates are removed without consulting their labels: Unicode NFKC, Arabic/Persian script variants, diacritics, ZWNJ and whitespace normalize for the duplicate key. The earliest original row wins, with **train, then validation, then test** precedence. Retained rows keep their original split. This prevents identical reviews from appearing in more than one split without moving evaluation reviews into training. The canonical key retains punctuation and emoji, so near duplicates and punctuation variants can remain; it is not semantic deduplication.
+نظرهای خالی پس از نرمال‌سازی حذف می‌شوند. تشخیص تکرار دقیق/متعارف مستقل از برچسب است: Unicode NFKC، گونه‌های حروف عربی/فارسی، اعراب، نیم‌فاصله و فاصله‌های سفید در کلید تکرار نرمال می‌شوند. اولین ردیف اصلی باقی می‌ماند و ترتیب اولویت **آموزش، اعتبارسنجی، آزمون** است. ردیف باقی‌مانده در بخش اصلی خود می‌ماند؛ هیچ نظر آزمون برای آموزش جابه‌جا نمی‌شود. این قاعده از حضور یک نظر یکسان در چند بخش جلوگیری می‌کند. کلید تکرار، نشانه‌گذاری و ایموجی را نگه می‌دارد؛ بنابراین تفاوت نشانه‌گذاری و شباهت معنایی الزاماً تکرار محسوب نمی‌شوند.
 
-| Split | Raw | Blank | Within-split duplicates | Earlier-split duplicates | Retained | Negative | Positive |
+| بخش | خام | خالی | تکرار در همان بخش | تکرار در بخش قبلی | باقی‌مانده | منفی | مثبت |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Train | 52,110 | 0 | 13 | 0 | 52,097 | 25,870 | 26,227 |
-| Validation | 8,337 | 0 | 1 | 2 | 8,334 | 4,143 | 4,191 |
-| Test | 9,033 | 0 | 0 | 4 | 9,029 | 4,547 | 4,482 |
-| Total | 69,480 | 0 | 14 | 6 | 69,460 | 34,560 | 34,900 |
+| آموزش | 52,110 | 0 | 13 | 0 | 52,097 | 25,870 | 26,227 |
+| اعتبارسنجی | 8,337 | 0 | 1 | 2 | 8,334 | 4,143 | 4,191 |
+| آزمون | 9,033 | 0 | 0 | 4 | 9,029 | 4,547 | 4,482 |
+| مجموع | 69,480 | 0 | 14 | 6 | 69,460 | 34,560 | 34,900 |
 
-One removed test duplicate disagrees with the retained earlier row's label; the deterministic earlier-row policy applies even to contrary labels. There are no conflicting duplicates removed within training or validation. Duplicate checks may inspect evaluation strings solely to prevent leakage; no test examples were used for preprocessing choices or the examples below.
+برچسب یک تکرار حذف‌شده از آزمون با ردیف قبلی باقی‌مانده تفاوت دارد؛ حتی در این حالت، قاعدهٔ تقدم ردیف قبلی اعمال می‌شود. در حذف‌های آموزش و اعتبارسنجی اختلاف برچسبی دیده نشد. بررسی متن بخش‌های ارزیابی فقط برای جلوگیری از نشت تکرارها انجام می‌شود؛ هیچ نمونهٔ آزمون برای انتخاب پیش‌پردازش یا نمونه‌های توضیحی زیر استفاده نشده است.
 
-Training is nearly balanced: positive 50.34%, negative 49.66%. The majority/minority ratio is 1.014; substantial imbalance correction is not indicated by these counts. Validation and test class totals above describe the prepared data, not a basis for tuning.
+آموزش تقریباً متوازن است: ۵۰٫۳۴٪ مثبت و ۴۹٫۶۶٪ منفی؛ نسبت کلاس بزرگ‌تر به کوچک‌تر ۱٫۰۱۴ است. این تعدادها نیاز به اصلاح شدید عدم توازن را نشان نمی‌دهند. تعداد کلاس‌های اعتبارسنجی و آزمون صرفاً توصیف دادهٔ آماده‌شده است و مبنای تنظیم مدل نیست.
 
-![Retained negative and positive reviews in each split](results/class_distribution.png)
+![فراوانی نظرهای منفی و مثبت باقی‌مانده در هر بخش](results/class_distribution.png)
 
-The preparation CLI generates this chart at `data/splits/class_distribution.png`; the report publishes a copy at `doc/results/class_distribution.png`.
+آماده‌سازی، شکل را در `data/splits/class_distribution.png` تولید می‌کند و یک نسخه برای گزارش در `doc/results/class_distribution.png` منتشر می‌شود.
 
-## Training examples and annotation issues
+## نمونه‌های آموزشی و مسئله‌های برچسب‌گذاری
 
-The following are brief **English paraphrases of real retained training rows**, checked against their original Persian text. They are explanatory annotations, not relabeling decisions. Only source IDs and paraphrases are published; names, addresses, contact details and other identifying details are excluded from examples. No test review was selected or quoted.
+جدول زیر **بازگویی کوتاه فارسی از ده ردیف واقعی و باقی‌ماندهٔ آموزش** است که با متن اصلی تطبیق داده شده‌اند. توضیح‌ها تصمیم برای تغییر برچسب نیستند. فقط شناسه و بازگویی منتشر می‌شود؛ نام، نشانی، اطلاعات تماس و مشخصات هویتی در نمونه‌ها درج نشده‌اند. هیچ نظر آزمون برای این جدول انتخاب یا نقل نشده است.
 
-| Source ID | Source class | Brief paraphrase | Annotation |
+| شناسهٔ منبع | کلاس منبع | بازگویی کوتاه | توضیح |
 | --- | --- | --- | --- |
-| `train-000004` | Positive | Thanks for the service. | Explicit gratitude. |
-| `train-000005` | Positive | Delivery arrived quickly; thanks. | Satisfaction with speed. |
-| `train-000006` | Positive | Few toppings and high price, but fresh, tasty pizza. | Mixed aspects under a positive label. |
-| `train-000009` | Positive | Good overall; too expensive without a discount. | Praise, price complaint and smile marker coexist. |
-| `train-000019` | Positive | Fast and accurate as usual. | Service praise. |
-| `train-000000` | Negative | Food arrived cold despite a short distance. | Temperature complaint. |
-| `train-000002` | Negative | Bad food; the writer feels ill afterward. | Strong negative emotion and elongated spelling. |
-| `train-000003` | Negative | Packaging quality declined and accessories were missing. | Multiple concrete complaints. |
-| `train-000008` | Negative | Chicken smelled stale. | Sensory complaint and exclamation. |
-| `train-000010` | Negative | Doughy food, missing sides; dissatisfied. | Repeated negation. |
+| `train-000004` | مثبت | نویسنده تشکر می‌کند. | قدردانی مستقیم. |
+| `train-000005` | مثبت | سفارش سریع رسیده و نویسنده سپاسگزار است. | رضایت از سرعت. |
+| `train-000006` | مثبت | مواد پیتزا کم و قیمت بالا بوده، اما طعم و تازگی خوب است. | جنبه‌های متضاد با برچسب کلی مثبت. |
+| `train-000009` | مثبت | تجربه خوب بوده، ولی خرید بدون تخفیف گران است. | هم‌زمانی رضایت، اعتراض به قیمت و شکلک لبخند. |
+| `train-000019` | مثبت | خدمت مثل دفعات قبل سریع و دقیق بوده است. | تحسین خدمت‌رسانی. |
+| `train-000000` | منفی | با وجود مسیر کوتاه، غذا سرد رسیده است. | شکایت از دما. |
+| `train-000002` | منفی | غذا بد بوده و نویسنده بعد از آن احساس ناخوشی دارد. | احساس منفی شدید و کشیدگی حروف. |
+| `train-000003` | منفی | کیفیت بسته‌بندی افت کرده و لوازم همراه ناقص است. | چند شکایت مشخص. |
+| `train-000008` | منفی | مرغ بوی ماندگی داشته است. | شکایت حسی همراه با تعجب. |
+| `train-000010` | منفی | غذا خمیری و مخلفات ناقص بوده؛ نویسنده ناراضی است. | کاربرد مکرر نفی. |
 
-Training inspection also finds label ambiguity: `train-000007` is labeled HAPPY despite a negative quality statement. Labels are preserved rather than corrected by intuition. Typos, joined colloquial forms, repeated letters, half-spaces, mixed sentiment and restaurant/delivery aspects make a bag of words imperfect. Sarcasm can reverse literal positive words; it is a plausible limitation, not an automatically identified category here. Exclamation/question marks, emoji and ASCII emoticons can encode emotion and are retained as tokens. This inspection is limited to training examples and does not establish rates of noise or sarcasm.
+در آموزش، ابهام برچسب هم دیده می‌شود: `train-000007` با وجود بیان منفی دربارهٔ کیفیت، برچسب HAPPY دارد. برچسب‌ها بر اساس برداشت شخصی اصلاح نمی‌شوند. غلط تایپی، صورت‌های محاوره‌ای پیوسته، کشیدگی حروف، نیم‌فاصله، احساس ترکیبی و تفاوت جنبهٔ رستوران/ارسال، بازنمایی کیسهٔ واژه‌ها را محدود می‌کنند. کنایه می‌تواند معنای ظاهری واژهٔ مثبت را معکوس کند؛ این یک محدودیت محتمل است و در اینجا به‌صورت خودکار شناسایی یا شمارش نشده است. نشانه‌های تعجب/پرسش، ایموجی و شکلک ASCII می‌توانند حامل احساس باشند و به شکل توکن حفظ می‌شوند. این بررسی آموزش، نرخ نویز یا کنایه را در کل داده برآورد نمی‌کند.
 
-## Persian text processing
+## پیش‌پردازش فارسی
 
-`tokenize(text, *, normalization=True, stopwords='safe', stemming=True)` is deterministic and needs no downloaded language resources. Normalization applies NFKC, Arabic-to-Persian letter mappings, diacritic removal and whitespace folding. ZWNJ becomes a space so a common separated plural marker can be removed. It does not repair spelling or collapse repeated letters.
+تابع `tokenize(text, *, normalization=True, stopwords='safe', stemming=True)` قطعی است و به دریافت منبع زبانی نیاز ندارد. نرمال‌سازی شامل NFKC، تبدیل گونه‌های حروف عربی به فارسی، حذف اعراب و یکدست‌سازی فاصله است. نیم‌فاصله به فاصله تبدیل می‌شود تا پسوند جمع جداشده نیز قابل حذف باشد. غلط املایی یا کشیدگی حروف اصلاح نمی‌شود.
 
-Word tokens, `!`, `?` (including normalized Persian question marks), common ASCII emoticons and emoji codepoints are retained. Consecutive identical `!`/`?` tokens collapse to one; dots and most other punctuation are discarded. Emoji sequences may become separate codepoint tokens rather than full grapheme clusters. With normalization disabled, raw text enters the token regex; combining diacritics may fragment words, so this ablation changes more than letter spelling.
+توکن‌های واژه، `!`، `?` شامل علامت سؤال فارسی نرمال‌شده، شکلک‌های متداول ASCII و کدپوینت‌های ایموجی حفظ می‌شوند. علامت‌های متوالی یکسان `!`/`?` به یکی کاهش می‌یابند؛ نقطه و بیشتر نشانه‌های دیگر حذف می‌شوند. توالی ایموجی ممکن است به چند توکن کدپوینت تقسیم شود. با خاموش‌کردن نرمال‌سازی، متن خام مستقیماً وارد عبارت منظم توکن‌سازی می‌شود و اعراب ممکن است واژه را قطعه‌قطعه کنند؛ بنابراین این حذف مؤلفه فقط روی شکل حروف اثر ندارد.
 
-Stopword policies are exact strings: `none` removes nothing; `safe` uses a fixed small function-word list while preserving explicit negators such as نه, نیست and نمی; `all` contains the same safe list plus a fixed negator list, intentionally testing the cost of discarding negation. The fixed list cannot enumerate every colloquial attached negative verb. No stopword list is learned from evaluation data.
+سیاست توقف‌واژه دقیقاً یکی از این سه رشته است: `none` چیزی حذف نمی‌کند؛ `safe` فهرست ثابت و کوچکی از کلمات دستوری را حذف می‌کند و نفی‌های صریح مانند نه، نیست و نمی را نگه می‌دارد؛ `all` همان فهرست امن به‌اضافهٔ فهرست ثابتی از نفی‌ها است تا زیان حذف نفی عمداً آزمایش شود. این فهرست ثابت همهٔ صورت‌های محاوره‌ای فعل منفی پیوسته را پوشش نمی‌دهد. توقف‌واژه از دادهٔ ارزیابی آموخته نمی‌شود.
 
-Conservative stemming removes only the plural suffixes ها, های and هایی when at least four characters remain; known negators are protected. It avoids verb-root guessing and short-word truncation. This is a transparent heuristic, not a full morphological analyzer; it can miss valid stems or occasionally remove a lexical suffix. Tests cover script/ZWNJ normalization, signal retention, negation policies, stemming, semantic label mapping, immutable IDs, blank filtering, contradictory cross-split duplicate handling and deterministic re-preparation.
+ریشه‌یابی محافظه‌کار فقط پسوندهای جمع ها، های و هایی را در صورتی حذف می‌کند که دست‌کم چهار نویسه باقی بماند؛ نفی‌های شناخته‌شده محافظت می‌شوند. حدس ریشهٔ فعل و کوتاه‌کردن واژه‌های کوتاه انجام نمی‌شود. این روش ابتکاری شفاف، تحلیل‌گر کامل صرفی نیست و ممکن است ریشه‌ای را از دست بدهد یا گاهی بخشی از واژه را اشتباه حذف کند. آزمون‌ها نرمال‌سازی خط/نیم‌فاصله، حفظ نشانهٔ احساس، سیاست نفی، ریشه‌یابی، نگاشت معنایی برچسب، شناسهٔ تغییرناپذیر، حذف خالی، تکرار بین بخش‌ها با برچسب متضاد و بازآماده‌سازی قطعی را پوشش می‌دهند.
