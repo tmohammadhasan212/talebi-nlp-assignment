@@ -1,0 +1,39 @@
+# Supplied assignment (local reference only).
+/NLP Take Home 1.pdf
+
+# Downloaded and prepared datasets.
+/data/raw/
+/data/processed/
+/data/splits/
+
+# Runtime environments and Python caches.
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# Generated model artifacts and experiment outputs.
+/runs/
+/models/
+/artifacts/
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.pickle
+*.joblib
+*.model
+*.kv
+*.npy
+*.npz
+
+# Local operating-system files.
+.DS_Store

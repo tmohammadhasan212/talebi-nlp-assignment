@@ -1,0 +1,7 @@
+# Use Python 3.12 or 3.13 (available locally on Apple Silicon).
+# Load and parse datasets with the Python standard library.
+numpy>=1.26,<3
+scikit-learn>=1.5,<2
+matplotlib>=3.9,<4
+gensim>=4.4,<5
+torch>=2.6,<3
