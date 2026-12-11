@@ -1,0 +1,143 @@
+{
+  "model": "word2vec_gru",
+  "hyperparameters": {
+    "seed": 42,
+    "embedding_dim": 64,
+    "hidden_dim": 48,
+    "max_tokens": 64,
+    "batch_size": 128,
+    "epochs": 6,
+    "word2vec_epochs": 5,
+    "min_count": 2,
+    "learning_rate": 0.002,
+    "threads": 4
+  },
+  "device": "cpu",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3633691967397463,
+      "validation": {
+        "accuracy": 0.8624910007199424,
+        "macro_f1": 0.8624624855035535
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.29584123507960963,
+      "validation": {
+        "accuracy": 0.8683705303575714,
+        "macro_f1": 0.8680401555580353
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.2619839870650603,
+      "validation": {
+        "accuracy": 0.8562514998800096,
+        "macro_f1": 0.8562143276841365
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.22645756855592458,
+      "validation": {
+        "accuracy": 0.8465322774178066,
+        "macro_f1": 0.8465317802603229
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.19424134442976693,
+      "validation": {
+        "accuracy": 0.8394528437724982,
+        "macro_f1": 0.8394100787101297
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.16602566997792584,
+      "validation": {
+        "accuracy": 0.8305735541156708,
+        "macro_f1": 0.8304375830152971
+      }
+    }
+  ],
+  "chosen_epoch": 2,
+  "selection": "highest validation macro F1; earliest epoch wins ties",
+  "preprocessing": {
+    "normalization": true,
+    "stopwords": "none",
+    "stemming": false,
+    "reason": "Preserve context, function words, negation and surface forms for Word2Vec."
+  },
+  "embedding_fit_split": "train",
+  "vocabulary_size": 11817,
+  "word2vec": {
+    "sg": 1,
+    "window": 5,
+    "workers": 1,
+    "negative": 5,
+    "hs": 0,
+    "sample": 0.001,
+    "hash": "sha256 first 8 bytes little endian"
+  },
+  "gradient_clip_max_norm": 5.0,
+  "token_statistics_scope": "All pre-truncation tokens; synthetic empty-input UNK excluded.",
+  "padding_id": 0,
+  "unknown_id": 1,
+  "tokens": {
+    "train": {
+      "oov_count": 13306,
+      "token_count": 994217,
+      "oov_rate": 0.013383396180109574,
+      "truncated_documents": 1156,
+      "discarded_tokens": 26173,
+      "empty_documents": 0
+    },
+    "validation": {
+      "oov_count": 3064,
+      "token_count": 157832,
+      "oov_rate": 0.019413046783922146,
+      "truncated_documents": 176,
+      "discarded_tokens": 3275,
+      "empty_documents": 0
+    },
+    "test": {
+      "oov_count": 3457,
+      "token_count": 171099,
+      "oov_rate": 0.02020467682452849,
+      "truncated_documents": 195,
+      "discarded_tokens": 4038,
+      "empty_documents": 0
+    }
+  },
+  "split_sizes": {
+    "train": 52097,
+    "validation": 8334,
+    "test": 9029
+  },
+  "test_policy": "Test is read and predicted only after epoch selection; no test tuning.",
+  "test": {
+    "accuracy": 0.8618894672721231,
+    "macro_f1": 0.8614543416589344
+  },
+  "test_prediction_passes": 1,
+  "elapsed_seconds": 54.78513120799971,
+  "versions": {
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.10.0"
+  },
+  "library_notes": [
+    {
+      "package": "gensim 4.4.0",
+      "issue": "Rare exact -1 BLAS dot products may be replaced by 0 with an ignored-exception message.",
+      "source": "https://github.com/piskvorky/gensim/issues/3665",
+      "observed_messages": 3,
+      "log": "training.log",
+      "annotation": "Added after completed run; no retraining or prediction changes."
+    }
+  ]
+}

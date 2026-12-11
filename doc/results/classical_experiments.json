@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "labels": {
+    "0": "negative",
+    "1": "positive"
+  },
+  "split_sizes": {
+    "train": 52097,
+    "validation": 8334,
+    "test": 9029
+  },
+  "preprocessing": {
+    "normalization": true,
+    "stopwords": "safe",
+    "stemming": true
+  },
+  "selection": "Maximum validation macro F1 (labels=[0,1], zero_division=0); ties select the first value in the ascending grid. All vocabulary/IDF/model fits use train only. Selected models are not refit on validation.",
+  "features": "Token unigrams including preserved punctuation/emoji, min_df=1, no vocabulary cap; TF-IDF uses sklearn defaults (smoothed IDF, L2 normalization). Top-word reporting filters to alphabetic lexical unigrams.",
+  "oov_definition": "Token occurrences after preprocessing absent from the train vocabulary / all preprocessed token occurrences. Zero denominator gives rate 0. All-OOV and empty documents map to zero vectors: NB uses its learned class prior and LR its intercept. OOV ignores context, word order, and semantic/domain shift; low OOV does not imply good accuracy.",
+  "models": {
+    "nb_bow": {
+      "family": "MultinomialNB",
+      "representation": "bow",
+      "validation_sweep": [
+        {
+          "alpha": 0.01,
+          "validation_macro_f1": 0.8350842282684128
+        },
+        {
+          "alpha": 0.1,
+          "validation_macro_f1": 0.8400064227110389
+        },
+        {
+          "alpha": 1.0,
+          "validation_macro_f1": 0.8442370248795632
+        },
+        {
+          "alpha": 10.0,
+          "validation_macro_f1": 0.8357491012124934
+        }
+      ],
+      "selected_parameters": {
+        "alpha": 1.0
+      },
+      "selected_validation_macro_f1": 0.8442370248795632,
+      "model_file": "models/nb_bow.joblib",
+      "predictions_file": "predictions/nb_bow.csv"
+    },
+    "lr_bow": {
+      "family": "LogisticRegression",
+      "representation": "bow",
+      "validation_sweep": [
+        {
+          "C": 0.1,
+          "validation_macro_f1": 0.8540385639195154
+        },
+        {
+          "C": 1.0,
+          "validation_macro_f1": 0.848714199494452
+        },
+        {
+          "C": 10.0,
+          "validation_macro_f1": 0.8346312851044417
+        }
+      ],
+      "selected_parameters": {
+        "C": 0.1
+      },
+      "selected_validation_macro_f1": 0.8540385639195154,
+      "model_file": "models/lr_bow.joblib",
+      "predictions_file": "predictions/lr_bow.csv",
+      "top_terms": {
+        "model": "lr_bow",
+        "parameters": {
+          "C": 0.1
+        },
+        "negative": [
+          {
+            "term": "نبودم",
+            "weight": -1.5201815873666298
+          },
+          {
+            "term": "افتضاح",
+            "weight": -1.5079477891044049
+          },
+          {
+            "term": "نپخته",
+            "weight": -1.3968400592759604
+          },
+          {
+            "term": "بدترین",
+            "weight": -1.3263479010537498
+          },
+          {
+            "term": "پایین",
+            "weight": -1.28770595285431
+          }
+        ],
+        "positive": [
+          {
+            "term": "عالی",
+            "weight": 2.2249566943228625
+          },
+          {
+            "term": "خوشمزه",
+            "weight": 1.6923151702301682
+          },
+          {
+            "term": "عالیه",
+            "weight": 1.58549349289343
+          },
+          {
+            "term": "ممنونم",
+            "weight": 1.5787275338195612
+          },
+          {
+            "term": "خوش",
+            "weight": 1.507163076415736
+          }
+        ],
+        "interpretation": "Signed class-1 log-odds coefficients; negative weights favor class 0. Alphabetic unigram features only; stemmed when stemming is enabled."
+      }
+    },
+    "nb_tfidf": {
+      "family": "MultinomialNB",
+      "representation": "tfidf",
+      "validation_sweep": [
+        {
+          "alpha": 0.01,
+          "validation_macro_f1": 0.8183307969137401
+        },
+        {
+          "alpha": 0.1,
+          "validation_macro_f1": 0.8246306144826285
+        },
+        {
+          "alpha": 1.0,
+          "validation_macro_f1": 0.8333859482787487
+        },
+        {
+          "alpha": 10.0,
+          "validation_macro_f1": 0.8325997476959186
+        }
+      ],
+      "selected_parameters": {
+        "alpha": 1.0
+      },
+      "selected_validation_macro_f1": 0.8333859482787487,
+      "model_file": "models/nb_tfidf.joblib",
+      "predictions_file": "predictions/nb_tfidf.csv"
+    },
+    "lr_tfidf": {
+      "family": "LogisticRegression",
+      "representation": "tfidf",
+      "validation_sweep": [
+        {
+          "C": 0.1,
+          "validation_macro_f1": 0.8522463128723103
+        },
+        {
+          "C": 1.0,
+          "validation_macro_f1": 0.8572165464651145
+        },
+        {
+          "C": 10.0,
+          "validation_macro_f1": 0.8463147063216769
+        }
+      ],
+      "selected_parameters": {
+        "C": 1.0
+      },
+      "selected_validation_macro_f1": 0.8572165464651145,
+      "model_file": "models/lr_tfidf.joblib",
+      "predictions_file": "predictions/lr_tfidf.csv",
+      "top_terms": {
+        "model": "lr_tfidf",
+        "parameters": {
+          "C": 1.0
+        },
+        "negative": [
+          {
+            "term": "اصلا",
+            "weight": -5.889655174480643
+          },
+          {
+            "term": "افتضاح",
+            "weight": -5.303740293820434
+          },
+          {
+            "term": "متاسفم",
+            "weight": -5.151995431079569
+          },
+          {
+            "term": "پایین",
+            "weight": -5.108651721807561
+          },
+          {
+            "term": "نبودم",
+            "weight": -5.0990560680276396
+          }
+        ],
+        "positive": [
+          {
+            "term": "عالی",
+            "weight": 11.90925717758361
+          },
+          {
+            "term": "خوشمزه",
+            "weight": 7.429058165736905
+          },
+          {
+            "term": "خوب",
+            "weight": 7.0464166660655
+          },
+          {
+            "term": "ممنون",
+            "weight": 6.324068112428274
+          },
+          {
+            "term": "ممنونم",
+            "weight": 5.550009947831488
+          }
+        ],
+        "interpretation": "Signed class-1 log-odds coefficients; negative weights favor class 0. Alphabetic unigram features only; stemmed when stemming is enabled."
+      }
+    }
+  },
+  "representations": {
+    "bow": {
+      "vocabulary_size": 24766,
+      "oov": {
+        "validation": {
+          "oov_tokens": 2077,
+          "total_tokens": 117932,
+          "rate": 0.017611844113556964,
+          "documents": 8334,
+          "empty_documents": 0,
+          "all_oov_nonempty_documents": 0,
+          "zero_vector_documents": 0
+        },
+        "test": {
+          "oov_tokens": 2339,
+          "total_tokens": 128032,
+          "rate": 0.018268870282429392,
+          "documents": 9029,
+          "empty_documents": 0,
+          "all_oov_nonempty_documents": 1,
+          "zero_vector_documents": 1
+        }
+      }
+    },
+    "tfidf": {
+      "vocabulary_size": 24766,
+      "oov": {
+        "validation": {
+          "oov_tokens": 2077,
+          "total_tokens": 117932,
+          "rate": 0.017611844113556964,
+          "documents": 8334,
+          "empty_documents": 0,
+          "all_oov_nonempty_documents": 0,
+          "zero_vector_documents": 0
+        },
+        "test": {
+          "oov_tokens": 2339,
+          "total_tokens": 128032,
+          "rate": 0.018268870282429392,
+          "documents": 9029,
+          "empty_documents": 0,
+          "all_oov_nonempty_documents": 1,
+          "zero_vector_documents": 1
+        }
+      }
+    }
+  },
+  "preprocessing_ablation": {
+    "controlled_model": {
+      "family": "LogisticRegression",
+      "representation": "bow",
+      "C": 1.0,
+      "solver": "liblinear",
+      "random_state": 42
+    },
+    "protocol": "Each row changes one baseline preprocessing choice. Fit train only; compare validation macro F1. No test metrics or preprocessing selection from test.",
+    "rows": [
+      {
+        "name": "baseline",
+        "preprocessing": {
+          "normalization": true,
+          "stopwords": "safe",
+          "stemming": true
+        },
+        "validation_macro_f1": 0.848714199494452,
+        "vocabulary_size": 24766,
+        "validation_oov": {
+          "oov_tokens": 2077,
+          "total_tokens": 117932,
+          "rate": 0.017611844113556964,
+          "documents": 8334,
+          "empty_documents": 0,
+          "all_oov_nonempty_documents": 0,
+          "zero_vector_documents": 0
+        }
+      },
+      {
+        "name": "without_normalization",
+        "preprocessing": {
+          "normalization": false,
+          "stopwords": "safe",
+          "stemming": true
+        },
+        "validation_macro_f1": 0.849192620749589,
+        "vocabulary_size": 25342,
+        "validation_oov": {
+          "oov_tokens": 2144,
+          "total_tokens": 117748,
+          "rate": 0.0182083772123518,
+          "documents": 8334,
+          "empty_documents": 0,
+          "all_oov_nonempty_documents": 0,
+          "zero_vector_documents": 0
+        }
+      },
+      {
+        "name": "without_stemming",
+        "preprocessing": {
+          "normalization": true,
+          "stopwords": "safe",
+          "stemming": false
+        },
+        "validation_macro_f1": 0.8484795381622379,
+        "vocabulary_size": 25097,
+        "validation_oov": {
+          "oov_tokens": 2116,
+          "total_tokens": 117932,
+          "rate": 0.017942543160465355,
+          "documents": 8334,
+          "empty_documents": 0,
+          "all_oov_nonempty_documents": 0,
+          "zero_vector_documents": 0
+        }
+      },
+      {
+        "name": "keep_all_stopwords",
+        "preprocessing": {
+          "normalization": true,
+          "stopwords": "none",
+          "stemming": true
+        },
+        "validation_macro_f1": 0.8488314777158708,
+        "vocabulary_size": 24791,
+        "validation_oov": {
+          "oov_tokens": 2077,
+          "total_tokens": 157832,
+          "rate": 0.013159562065994222,
+          "documents": 8334,
+          "empty_documents": 0,
+          "all_oov_nonempty_documents": 0,
+          "zero_vector_documents": 0
+        }
+      },
+      {
+        "name": "remove_all_stopwords_including_negation",
+        "preprocessing": {
+          "normalization": true,
+          "stopwords": "all",
+          "stemming": true
+        },
+        "validation_macro_f1": 0.8456016381071274,
+        "vocabulary_size": 24744,
+        "validation_oov": {
+          "oov_tokens": 2077,
+          "total_tokens": 115156,
+          "rate": 0.018036402792733337,
+          "documents": 8334,
+          "empty_documents": 0,
+          "all_oov_nonempty_documents": 0,
+          "zero_vector_documents": 0
+        }
+      }
+    ]
+  }
+}

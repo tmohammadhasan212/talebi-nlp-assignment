@@ -1,0 +1,56 @@
+{
+  "source": "https://huggingface.co/datasets/ParsiAI/snappfood-sentiment-analysis",
+  "revision": "d5e98012d86c2e368f8e72f636208dae347dec11",
+  "label_mapping": {
+    "SAD": 0,
+    "HAPPY": 1
+  },
+  "deduplication": "label-independent NFKC, script/diacritic/ZWNJ and whitespace normalized keys; first row wins, train > validation > test",
+  "splits": {
+    "train": {
+      "input_sha256": "00a7254d74895d6860c2878fbb2942fffbac171d4ddf6aced109372c4edb50df",
+      "matches_pinned_sha256": true,
+      "raw_count": 52110,
+      "blank_count": 0,
+      "duplicate_within_split_count": 13,
+      "duplicate_across_split_count": 0,
+      "conflicting_duplicate_label_count": 0,
+      "clean_count": 52097,
+      "class_counts": {
+        "0": 25870,
+        "1": 26227
+      },
+      "output_sha256": "9c455b61c40e9bebfbd4b328deccbed5db7e5ac66e252956939d0428e5fdecf1"
+    },
+    "validation": {
+      "input_sha256": "5a98e875d08e8a22db934904a3bf7a4bd21ab4208f074a0a590206b69c8a4d44",
+      "matches_pinned_sha256": true,
+      "raw_count": 8337,
+      "blank_count": 0,
+      "duplicate_within_split_count": 1,
+      "duplicate_across_split_count": 2,
+      "conflicting_duplicate_label_count": 0,
+      "clean_count": 8334,
+      "class_counts": {
+        "0": 4143,
+        "1": 4191
+      },
+      "output_sha256": "474069767fbc7d0c0c1a33c4cb35a38a2ba25e1eee9aa0d28190e8201428e760"
+    },
+    "test": {
+      "input_sha256": "1358a285632d0d1a322054fa23837d8f883b96878b0d0b1447b15fb04b153eec",
+      "matches_pinned_sha256": true,
+      "raw_count": 9033,
+      "blank_count": 0,
+      "duplicate_within_split_count": 0,
+      "duplicate_across_split_count": 4,
+      "conflicting_duplicate_label_count": 1,
+      "clean_count": 9029,
+      "class_counts": {
+        "0": 4547,
+        "1": 4482
+      },
+      "output_sha256": "b7b61025c30e00539ec199c005247911c3ce5031f15c37ab96e0f9c424032746"
+    }
+  }
+}

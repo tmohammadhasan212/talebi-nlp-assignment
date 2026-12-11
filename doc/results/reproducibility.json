@@ -1,0 +1,58 @@
+{
+  "python": "3.12.0",
+  "platform": "macOS-26.5-arm64-arm-64bit",
+  "machine": "arm64",
+  "device": "cpu",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "matplotlib": "3.11.2",
+    "gensim": "4.4.0",
+    "torch": "2.15.0",
+    "joblib": "1.6.0"
+  },
+  "test_count": 20,
+  "test_status": "passed",
+  "model_predictions": {
+    "nb_bow": {
+      "rows": 9029,
+      "exact_unique_test_id_match": true,
+      "prediction_sha256": "0d025a7cc91861e217f37d560b6a5a9bb15f5138ab0bc1462ccea071577cc1e1"
+    },
+    "nb_tfidf": {
+      "rows": 9029,
+      "exact_unique_test_id_match": true,
+      "prediction_sha256": "a8d3f1122645f316efb3f254debd11a2788565d4858b23a287b91462111275a9"
+    },
+    "lr_bow": {
+      "rows": 9029,
+      "exact_unique_test_id_match": true,
+      "prediction_sha256": "3631569b89b36504e626b162ae18cd87078ba9ab48bc361e37b37f0b49cb45a6"
+    },
+    "lr_tfidf": {
+      "rows": 9029,
+      "exact_unique_test_id_match": true,
+      "prediction_sha256": "d67ec7c8788f9a30c1f26d4ba56630c4d2199b1cfc8717c3c4b0e610bc8a3289"
+    },
+    "word2vec_gru": {
+      "rows": 9029,
+      "exact_unique_test_id_match": true,
+      "prediction_sha256": "d23f59f7d6e0f7ddca4ccd570537bbdf5f2f2f50e1ea29d80d0434a11774b86e"
+    }
+  },
+  "synthetic_inference_checks": {
+    "classical_lr_tfidf": "positive label=1",
+    "neural_word2vec_gru": "negative label=0"
+  },
+  "evaluation_policy": "Models selected using validation only; test analysis post hoc, no retuning.",
+  "published_files_sha256": {
+    "class_distribution.png": "831b5d1e3fe8655fd6ae558b59519aa32a202706d05dcab1a32ec6b956a04747",
+    "classical_experiments.json": "d7a83035131fa5366f2d3426d94bb4a23d6007745c608bf0d263ecb9f745ce6a",
+    "confusion_matrices.png": "077b54ced3b46ab62846065b6c002a943180a8b7d7ca5dae2609906b4e7b651d",
+    "data_manifest.json": "d4baeb96972306465362fcc01caba9fac0105a7b72269e956552e8679655c8fb",
+    "metrics.csv": "e5772680e34b0bf6d0d9408d3ef63a011316c215c9493bf946767588da749d78",
+    "model_comparison.png": "081b3d844cc898073933c5a1d55147d8852baeb6c4f503cae01ed121ec983a87",
+    "neural_experiments.json": "0671c7e85cb55c2616acc58a85b3ecc16b299e18ca1824723eb7d61b3e14bfab"
+  }
+}
